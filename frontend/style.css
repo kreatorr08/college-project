@@ -1,0 +1,61 @@
+:root {
+  --paper: #fffaf2;
+  --ink: #332d27;
+  --green: #34584c;
+  --sand: #eee5d7;
+  --font: 1rem/1.5 "Segoe UI", sans-serif;
+  --gap: clamp(12px, 3vw, 24px);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  font: var(--font);
+  color: var(--ink);
+  background: linear-gradient(#29190844, #29190866), url(images/interior.jpg) center/cover;
+}
+main {
+  width: min(94vw, 680px);
+  padding: var(--gap);
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 55px #281b1044;
+}
+main:has(#chat[hidden]) { max-width: 420px; }
+header, .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+header { border-bottom: 1px solid var(--sand); padding-bottom: 12px; }
+h1, h2 { margin: 0; }
+h1 { font: 2rem Georgia, serif; color: var(--green); }
+h1::before { content: "✳ "; color: #aa603f; }
+h2 { font-size: 1.1rem; }
+#auth, #chat { display: flex; flex-direction: column; gap: 12px; padding-top: var(--gap); }
+input, button { font: inherit; border-radius: 10px; padding: 10px 12px; }
+input { width: 100%; min-width: 0; border: 1px solid #bcafa0; }
+button { background: transparent; color: var(--green); border: none; cursor: pointer; }
+button:hover { background: var(--sand); }
+.primary, .user { background: var(--green); color: white; }
+.primary:hover { background: #203e33; }
+:disabled { opacity: .6; cursor: wait; }
+#chat { height: min(72dvh, 650px); min-height: 240px; }
+#messages { overflow-y: auto; flex: 1; overflow-wrap: anywhere; }
+#messages:empty::before {
+  content: "Здравствуйте! Спросите меня об ассортименте, доставке, оплате или возврате.";
+  display: block;
+  max-width: 32ch;
+  margin: 8vh auto;
+  text-align: center;
+}
+p { width: fit-content; max-width: 85%; padding: 10px 15px; margin: 8px 0; border-radius: var(--radius); }
+.assistant { background: var(--sand); }
+.user { margin-left: auto; }
+#typing { color: var(--green); }
+#error:not(:empty) { margin-top: 10px; color: #96311e; }
+@media (max-width: 480px) {
+  main { width: 100%; border-radius: 0; }
+  h1 { font-size: 1.6rem; }
+  button { padding-inline: 8px; }
+}
